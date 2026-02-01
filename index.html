@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern data visualization app with interactive charts and export capabilities">
+    <title>QStatiq - Interactive Chart Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <script>
+        // Security Check
+        const authUser = JSON.parse(localStorage.getItem('user'));
+        if (!authUser) {
+            window.location.href = 'login.html';
+        } else if (authUser.role === 'admin') {
+            // Admins should probably be in the dashboard, but can view the app
+            console.log("Admin viewing main app");
+        }
+    </script>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">📊</span>
+                    QStatiq
+                </h1>
+                <div class="header-actions">
+                    <span id="displayUsername"></span>
+                    <button class="btn-logout" id="btnLogout">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h2 class="section-title">Chart Type</h2>
+                    <div class="chart-type-selector">
+                        <button class="chart-type-btn active" data-type="vertical-bar" id="btn-vertical-bar">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-label">Vertical Bar</span>
+                        </button>
+                        <button class="chart-type-btn" data-type="horizontal-bar" id="btn-horizontal-bar">
+                            <span class="btn-icon">📈</span>
+                            <span class="btn-label">Horizontal Bar</span>
+                        </button>
+                        <button class="chart-type-btn" data-type="pie" id="btn-pie">
+                            <span class="btn-icon">🥧</span>
+                            <span class="btn-label">Pie Chart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">Data Input</h2>
+                    <div class="data-inputs" id="data-inputs">
+                        <!-- Data inputs will be dynamically generated -->
+                    </div>
+                    <button class="btn-add-data" id="btn-add-data">
+                        <span class="plus-icon">+</span>
+                        Add Data Point
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">Customization</h2>
+                    <div class="customization-controls">
+                        <div class="control-group">
+                            <label for="chart-title">Chart Title</label>
+                            <input type="text" id="chart-title" class="input-field" value="Sales Data 2024"
+                                placeholder="Enter chart title">
+                        </div>
+                        <div class="control-group">
+                            <label for="display-mode">Display Mode</label>
+                            <select id="display-mode" class="select-field">
+                                <option value="percentage">Percentage (% of Total)</option>
+                                <option value="numeral">Numeral (Raw Values)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="color-mode">Color Mode</label>
+                            <select id="color-mode" class="select-field">
+                                <option value="multicolor">Multicolor</option>
+                                <option value="unicolor">Homogene (Unicolor)</option>
+                                <option value="signature">Qurie Signature (Black Glass)</option>
+                            </select>
+                        </div>
+                        <div class="control-group" id="color-scheme-group">
+                            <label for="color-scheme">Color Scheme</label>
+                            <select id="color-scheme" class="select-field">
+                                <option value="vibrant">Vibrant</option>
+                                <option value="pastel">Pastel</option>
+                                <option value="ocean">Ocean</option>
+                                <option value="sunset">Sunset</option>
+                                <option value="forest">Forest</option>
+                            </select>
+                        </div>
+                        <div class="control-group hidden" id="custom-color-group">
+                            <label for="custom-color">Custom Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="custom-color" class="color-input" value="#000000">
+                                <span class="color-value">#000000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">Export Options</h2>
+                    <div class="export-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-chart-title" class="checkbox-input" checked>
+                            <span class="checkbox-text">Include Chart Title</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-data-table" class="checkbox-input" checked>
+                            <span class="checkbox-text">Include Data Table</span>
+                        </label>
+                    </div>
+                    <button class="btn-export" id="btn-export">
+                        <span class="export-icon">💾</span>
+                        Export as PNG
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Chart Display Area -->
+            <section class="chart-area">
+                <div class="chart-container">
+                    <canvas id="chart-canvas"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
